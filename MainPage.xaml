@@ -1,0 +1,80 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Tagger.MAUI.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="using:Tagger.MAUI.Models">
+
+    <Grid Padding="0,48,0,0">
+        <ScrollView>
+            <VerticalStackLayout Spacing="12" VerticalOptions="Center">
+                <HorizontalStackLayout
+                    Margin="0,12,0,0"
+                    HorizontalOptions="Center"
+                    Spacing="12">
+                    <Button Command="{Binding SelectModelPathCommand}" Text="Model" />
+                    <Button Command="{Binding SelectTagsPathCommand}" Text="Tags" />
+                    <Button Command="{Binding SelectConfigPathCommand}" Text="Config" />
+                    <Button Command="{Binding SelectImagePathCommand}" Text="Select Image" />
+                </HorizontalStackLayout>
+
+                <Image
+                    Aspect="AspectFit"
+                    Source="{Binding Image}"
+                    WidthRequest="400" />
+
+                <Button
+                    Command="{Binding InferenceCommand}"
+                    HorizontalOptions="Center"
+                    Text="Inference" />
+
+                <!--  CharacterTags  -->
+
+                <CollectionView ItemsSource="{Binding CharacterTags}" SelectionMode="Single">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:TagInfo">
+                            <Grid Padding="16,12" ColumnDefinitions="*,Auto">
+                                <Label Grid.Column="0" Text="{Binding Name}" />
+                                <Label
+                                    Grid.Column="1"
+                                    HorizontalTextAlignment="End"
+                                    Text="{Binding Precent}" />
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <!--  RatingTags  -->
+                <CollectionView ItemsSource="{Binding RatingTags}" SelectionMode="Single">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:TagInfo">
+                            <Grid Padding="16,12" ColumnDefinitions="*,Auto">
+                                <Label Grid.Column="0" Text="{Binding Name}" />
+                                <Label
+                                    Grid.Column="1"
+                                    HorizontalTextAlignment="End"
+                                    Text="{Binding Precent}" />
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <!--  GeneralTags  -->
+                <CollectionView ItemsSource="{Binding GeneralTags}" SelectionMode="Single">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:TagInfo">
+                            <Grid Padding="16,12" ColumnDefinitions="*,Auto">
+                                <Label Grid.Column="0" Text="{Binding Name}" />
+                                <Label
+                                    Grid.Column="1"
+                                    HorizontalTextAlignment="End"
+                                    Text="{Binding Precent}" />
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+
+</ContentPage>
